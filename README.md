@@ -4,6 +4,8 @@ A minimal, interactive single-page portfolio for a Full Stack Developer. Built w
 
 Content lives in `src/data/portfolioData.js` so you can keep it aligned with your resume (for example `PRASHANT_ROSHAN_RESUME`).
 
+**Architecture, CI/CD, and config matrix:** see [TECHNICAL.md](./TECHNICAL.md) (kept in sync via a Cursor project rule).
+
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) 18+ (LTS recommended)
@@ -35,46 +37,32 @@ npm run preview
 
 This repo is set up for a **project site** at:
 
-`https://<YOUR_USERNAME>.github.io/portfolio-website/`
+`https://dev-prashantroshan.github.io/portfolio-website/` (update `homepage` in `package.json` if your username or repo name differs).
 
 ### 1. Create the GitHub repository
 
 Create a repository named **`portfolio-website`** on GitHub (or rename in config as below).
 
-### 2. Set `homepage` in `package.json`
-
-Replace `YOUR_USERNAME` in the `homepage` field with your GitHub username:
-
-```json
-"homepage": "https://YOUR_USERNAME.github.io/portfolio-website"
-```
-
-### 3. Push your code
+### 2. Push your code
 
 ```bash
 git init
 git add .
 git commit -m "Initial portfolio site"
 git branch -M main
-git remote add origin https://github.com/<YOUR_USERNAME>/portfolio-website.git
+git remote add origin https://github.com/dev-prashantroshan/portfolio-website.git
 git push -u origin main
 ```
 
-### 4. Publish the `dist` folder
+### 3. Enable GitHub Pages (GitHub Actions)
 
-**Option A — `gh-pages` script (simple)**
+In the repo on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-```bash
-npm run deploy
-```
+Every push to **`main`** runs `.github/workflows/deploy.yml`, which runs `npm ci`, `npm run build`, and deploys the **`dist/`** output to Pages. No local deploy script is required.
 
-This runs `vite build` and publishes `dist` to the `gh-pages` branch. In the repo **Settings → Pages**, set **Source** to the **`gh-pages`** branch and **Save**.
+Details: [TECHNICAL.md](./TECHNICAL.md) §5.
 
-**Option B — GitHub Actions**
-
-You can add a workflow that runs `npm ci`, `npm run build`, and uploads `dist` with [actions/upload-pages-artifact](https://github.com/actions/upload-pages-artifact). That avoids committing the `gh-pages` branch locally.
-
-### 5. Resume download
+### 4. Resume download
 
 Add your resume PDF under **`public/`** and set **`resumeFile`** in `src/data/portfolioData.js` to match its filename (for example `PRASHANT_ROSHAN_RESUME.pdf`). The hero **Download Resume** button uses that path after build.
 

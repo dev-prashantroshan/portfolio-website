@@ -1,0 +1,19 @@
+---
+description: Keep TECHNICAL.md aligned when the portfolio codebase changes
+alwaysApply: true
+---
+
+# Update TECHNICAL.md with technical changes
+
+When you change any of the following, **update `TECHNICAL.md`** in the same change (or immediately after):
+
+- Dependencies, scripts, or Node version (including `package.json`, lockfile, or `.github/workflows/deploy.yml` node version)
+- `vite.config.js` `base`, asset handling, or build output layout
+- GitHub Actions / Pages deployment flow or permissions
+- `src/data/portfolioData.js` **shape** or meaning of exports (not every typo in copy)
+- New/removed/renamed sections, routes, or `SECTION_IDS` / scroll behavior hooks
+- Major styling architecture (e.g. new global theme system, new CSS entry)
+
+**Do:** edit the relevant sections (stack, layout, §6 matrix, §4 behavior) and append a **§9 Changelog** row with today’s date; refresh the **Last reviewed** table at the top.
+
+**Do not:** rewrite the whole doc for tiny copy edits in `portfolioData.js` unless the user-facing *structure* of the data changes.
